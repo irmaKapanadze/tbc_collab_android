@@ -1,0 +1,19 @@
+package com.example.tbc_collab_android.di.repository
+
+import com.example.tbc_collab_android.data.repository.CreateAccountRepositoryImpl
+import com.example.tbc_collab_android.domain.repository.CreateAccountRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+    @Binds
+    @Singleton
+    abstract fun bindCreateAccountRepository(
+        createAccountRepositoryImpl: CreateAccountRepositoryImpl,
+    ): CreateAccountRepository
+}

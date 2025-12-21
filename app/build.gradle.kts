@@ -32,7 +32,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"https://mocki.io/v1/\""
+                "\"https://reqres.in/api/\""
             )
         }
         release {
@@ -44,7 +44,7 @@ android {
             buildConfigField(
                 "String",
                 "BASE_URL",
-                "\"https://mocki.io/v1/\""
+                "\"https://reqres.in/api/\""
             )
         }
     }
@@ -98,6 +98,9 @@ dependencies {
     implementation(libs.androidx.dataStore)
     implementation(libs.google.protobuf.kotlin.lite)
     implementation(libs.androidx.viewpager2)
+    implementation(libs.material.v1130)
+    implementation(libs.converter.gson)
+
 }
 protobuf {
     protoc {

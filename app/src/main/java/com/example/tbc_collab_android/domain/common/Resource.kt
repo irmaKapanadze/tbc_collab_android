@@ -1,0 +1,7 @@
+package com.example.tbc_collab_android.domain.common
+
+sealed interface Resource<out D, out E : ResourceError> {
+    data class Success<out D>(val data: D) : Resource<D, Nothing>
+    data class Error<out E : ResourceError>(val error: E) : Resource<Nothing, E>
+    data object Loading : Resource<Nothing, Nothing>
+}
