@@ -32,7 +32,7 @@ class CreateAccountUseCase @Inject constructor(
                 Resource.Error(SignInValidationError.PASSWORD_EMPTY)
             )
         }
-        if (email.isValidEmail()) {
+        if (!email.isValidEmail()) {
             return flowOf(
                 Resource.Error(SignInValidationError.EMAIL_WRONG_FORMAT)
             )

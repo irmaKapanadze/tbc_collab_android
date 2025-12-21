@@ -1,5 +1,6 @@
 package com.example.tbc_collab_android.presentation.screen
 
+import android.util.Log
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -26,7 +27,7 @@ class CreateAccountFragment :
             )
         }
 
-        createAccButton.setOnClickListener {
+        signUpClickableTextview.setOnClickListener {
             viewModel.onEvent(
                 CreateAccountEvent.OnSignInClick
             )
@@ -44,7 +45,7 @@ class CreateAccountFragment :
                 viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                     launch {
                         viewModel.state.collect { state ->
-                            progressBar.isVisible = state.isLoading
+                            //progressBar.isVisible = state.isLoading
                             state.error?.let {
 
                             } ?: run {
