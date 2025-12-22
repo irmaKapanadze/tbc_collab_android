@@ -3,8 +3,8 @@ package com.example.tbc_collab_android.domain.use_case
 import com.example.tbc_collab_android.domain.common.Resource
 import com.example.tbc_collab_android.domain.common.ResourceError
 import com.example.tbc_collab_android.domain.common.SignInValidationError
-import com.example.tbc_collab_android.domain.model.CreateAccountRequest
-import com.example.tbc_collab_android.domain.model.CreateAccountResponse
+import com.example.tbc_collab_android.domain.model.create_account.CreateAccountRequest
+import com.example.tbc_collab_android.domain.model.create_account.CreateAccountResponse
 import com.example.tbc_collab_android.domain.repository.CreateAccountRepository
 import com.example.tbc_collab_android.domain.util.isValidEmail
 import kotlinx.coroutines.flow.Flow

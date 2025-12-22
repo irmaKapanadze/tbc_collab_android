@@ -1,4 +1,4 @@
-package com.example.tbc_collab_android.presentation.screen
+package com.example.tbc_collab_android.presentation.screen.create_account
 
 import com.example.tbc_collab_android.presentation.common.GenericString
 

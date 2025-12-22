@@ -1,6 +1,5 @@
-package com.example.tbc_collab_android.presentation.screen
+package com.example.tbc_collab_android.presentation.screen.create_account
 
-import android.util.Log
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -45,12 +44,7 @@ class CreateAccountFragment :
                 viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                     launch {
                         viewModel.state.collect { state ->
-                            //progressBar.isVisible = state.isLoading
-                            state.error?.let {
-
-                            } ?: run {
-
-                            }
+                            progressBar.isVisible = state.isLoading
                         }
                     }
                     launch {

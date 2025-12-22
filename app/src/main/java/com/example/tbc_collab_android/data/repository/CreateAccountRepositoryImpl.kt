@@ -2,18 +2,18 @@ package com.example.tbc_collab_android.data.repository
 
 import com.example.tbc_collab_android.data.common.HandleResponse
 import com.example.tbc_collab_android.data.mapper.mapResource
+import com.example.tbc_collab_android.data.mapper.toDomain
+import com.example.tbc_collab_android.data.mapper.toDomainError
+import com.example.tbc_collab_android.data.mapper.toDto
 import com.example.tbc_collab_android.data.service.CreateAccountService
-import com.example.tbc_collab_android.domain.model.CreateAccountRequest
-import com.example.tbc_collab_android.domain.model.CreateAccountResponse
+import com.example.tbc_collab_android.domain.common.DomainError
+import com.example.tbc_collab_android.domain.common.Resource
+import com.example.tbc_collab_android.domain.model.create_account.CreateAccountRequest
+import com.example.tbc_collab_android.domain.model.create_account.CreateAccountResponse
 import com.example.tbc_collab_android.domain.repository.CreateAccountRepository
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
-import com.example.tbc_collab_android.data.mapper.toDto
-import com.example.tbc_collab_android.data.mapper.toDomain
 import kotlinx.coroutines.flow.map
-import com.example.tbc_collab_android.domain.common.Resource
-import com.example.tbc_collab_android.domain.common.DomainError
-import com.example.tbc_collab_android.data.mapper.toDomainError
+import javax.inject.Inject
 
 class CreateAccountRepositoryImpl @Inject constructor(
     private val createAccountService: CreateAccountService,

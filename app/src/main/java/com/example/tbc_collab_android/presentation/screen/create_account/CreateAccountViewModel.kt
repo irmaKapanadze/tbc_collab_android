@@ -1,8 +1,8 @@
-package com.example.tbc_collab_android.presentation.screen
+package com.example.tbc_collab_android.presentation.screen.create_account
 
-import com.example.tbc_collab_android.presentation.common.toGenericString
 import com.example.tbc_collab_android.domain.use_case.CreateAccountUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
+import com.example.tbc_collab_android.presentation.common.toGenericString
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -30,7 +30,7 @@ class CreateAccountViewModel @Inject constructor(
         collectResource(
             flow = createAccountUseCase(email, password),
             onLoading = {
-                updateState { copy(isLoading = true, error = null) }
+                updateState { copy(isLoading = true) }
             },
             onSuccess = {
                 updateState { copy(isLoading = false) }
@@ -40,7 +40,6 @@ class CreateAccountViewModel @Inject constructor(
                 updateState {
                     copy(
                         isLoading = false,
-                        error = error.toGenericString()
                     )
                 }
                 sendSideEffect(

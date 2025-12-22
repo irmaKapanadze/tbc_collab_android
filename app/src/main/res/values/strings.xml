@@ -28,7 +28,7 @@
     <string name="create_account_statement">Password must be at least 8 characters with
 uppercase, lowercase, and number.</string>
     <string name="confirm_password">Confirm password</string>
-    <string name="agree_to_terms">I agree to the Terms of service and Privacy Policy</string>
+    <string name="agree_to_terms">I agree to <b>the Terms of service and Privacy Policy</b></string>
     <string name="already_have_account">Already have an account?</string>
     <string name="email_is_empty">Email is empty</string>
     <string name="password_is_empty">Password is empty</string>

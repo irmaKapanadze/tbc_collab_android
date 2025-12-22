@@ -1,7 +1,7 @@
 package com.example.tbc_collab_android.data.mapper
 
-import com.example.tbc_collab_android.data.model.CreateAccountRequestDto
-import com.example.tbc_collab_android.domain.model.CreateAccountRequest
+import com.example.tbc_collab_android.data.model.create_account_model.CreateAccountRequestDto
+import com.example.tbc_collab_android.domain.model.create_account.CreateAccountRequest
 
 fun CreateAccountRequestDto.toDomain(): CreateAccountRequest {
     return CreateAccountRequest(

@@ -2,9 +2,17 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/createAccountFragment">
+    app:startDestination="@id/signInAccountFragment">
+    <fragment
+        android:id="@+id/signInAccountFragment"
+        android:name="com.example.tbc_collab_android.presentation.screen.sign_in.SignInAccountFragment"
+        android:label="SignInAccountFragment" >
+        <action
+            android:id="@+id/action_signInAccountFragment_to_createAccountFragment"
+            app:destination="@id/createAccountFragment" />
+    </fragment>
     <fragment
         android:id="@+id/createAccountFragment"
-        android:name="com.example.tbc_collab_android.presentation.screen.CreateAccountFragment"
+        android:name="com.example.tbc_collab_android.presentation.screen.create_account.CreateAccountFragment"
         android:label="CreateAccountFragment" />
 </navigation>
