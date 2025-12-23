@@ -1,4 +1,4 @@
-package com.example.tbc_collab_android.data.model.event_model
+package com.example.tbc_collab_android.data.model.event
 
 import kotlinx.serialization.Serializable
 

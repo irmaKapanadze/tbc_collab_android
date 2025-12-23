@@ -5,7 +5,7 @@ import com.example.tbc_collab_android.data.mapper.mapResource
 import com.example.tbc_collab_android.data.mapper.toDomain
 import com.example.tbc_collab_android.data.mapper.toDomainError
 import com.example.tbc_collab_android.data.mapper.toDto
-import com.example.tbc_collab_android.data.service.CreateAccountService
+import com.example.tbc_collab_android.data.service.sign_in.CreateAccountService
 import com.example.tbc_collab_android.domain.common.DomainError
 import com.example.tbc_collab_android.domain.common.Resource
 import com.example.tbc_collab_android.domain.model.create_account.CreateAccountRequest

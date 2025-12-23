@@ -1,7 +1,7 @@
-package com.example.tbc_collab_android.data.service
+package com.example.tbc_collab_android.data.service.sign_in
 
-import com.example.tbc_collab_android.data.model.create_account_model.CreateAccountRequestDto
-import com.example.tbc_collab_android.data.model.create_account_model.CreateAccountResponseDto
+import com.example.tbc_collab_android.data.model.create_account.CreateAccountRequestDto
+import com.example.tbc_collab_android.data.model.create_account.CreateAccountResponseDto
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST

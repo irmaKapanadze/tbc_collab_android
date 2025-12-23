@@ -20,18 +20,17 @@ fun ResourceError.toGenericString(): GenericString {
 
         is DomainError -> when (this) {
             DomainError.Network ->
-                GenericString.StringResource(R.string.network_error)
-
+                StringResource(R.string.network_error)
             DomainError.Unauthorized ->
-                GenericString.StringResource(R.string.unauthorized)
-
+                StringResource(R.string.unauthorized)
             DomainError.Conflict ->
-                GenericString.StringResource(R.string.conflict)
-
+                StringResource(R.string.conflict)
             DomainError.Unknown ->
-                GenericString.StringResource(R.string.unknown_error)
+                StringResource(R.string.unknown_error)
+            DomainError.NotFound -> TODO()
+            DomainError.Server -> TODO()
+            DomainError.Validation -> TODO()
         }
-
         else -> GenericString.StringResource(R.string.unknown_error)
     }
 }

@@ -67,4 +67,7 @@ and activities.</string>
     <string name="phone_number_not_checked">Phone number is not checked</string>
     <string name="fil_all_the_fields">Fill all the fields</string>
     <string name="password1_not_equal_password2">Passwords are not equal</string>"
+    <string name="not_found">User not found</string>
+    <string name="server">Server error</string>
+    <string name="validation">Validation error</string>"
 </resources>

@@ -1,14 +1,20 @@
 package com.example.tbc_collab_android.presentation.screen.sign_in
 
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.lifecycle.viewModelScope
+import com.example.tbc_collab_android.domain.datastore.PreferencesKeys
+import com.example.tbc_collab_android.domain.use_case.datastore.SetPreferenceUseCase
 import com.example.tbc_collab_android.domain.use_case.login.SignInAccountUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
 import com.example.tbc_collab_android.presentation.common.toGenericString
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SignInAccountViewModel @Inject constructor(
     private val signInAccountUseCase: SignInAccountUseCase,
+    private val setPreferenceUseCase: SetPreferenceUseCase
 ) : BaseViewModel<SignInAccountState, SignInAccountEvent, SignInAccountSideEffect>(
     SignInAccountState()
 ) {
@@ -36,8 +42,14 @@ class SignInAccountViewModel @Inject constructor(
                 updateState { copy(isLoading = true) }
             },
 
-            onSuccess = {
+            onSuccess = {result->
                 updateState { copy(isLoading = false) }
+                viewModelScope.launch {
+                    setPreferenceUseCase(
+                        stringPreferencesKey(PreferencesKeys.ACCESS_TOKEN),
+                        result.token
+                    )
+                }
                 emitSideEffect(SignInAccountSideEffect.NavigateToHome)
             },
 

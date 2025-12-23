@@ -1,4 +1,4 @@
-package com.example.tbc_collab_android.data.model.create_account_model
+package com.example.tbc_collab_android.data.model.create_account
 
 data class CreateAccountRequestDto(
     val email: String,
