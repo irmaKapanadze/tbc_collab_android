@@ -81,12 +81,6 @@ class CreateAccountViewModel @Inject constructor(
 
             onSuccess = { result ->
                 updateState { copy(isLoading = false) }
-                viewModelScope.launch {
-                    setPreferenceUseCase(
-                        stringPreferencesKey(PreferencesKeys.ACCESS_TOKEN),
-                        result.token
-                    )
-                }
                 emitSideEffect(CreateAccountSideEffect.NavigateToSignIn)
             },
 

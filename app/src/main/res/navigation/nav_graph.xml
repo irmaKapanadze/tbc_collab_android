@@ -2,9 +2,39 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/signInAccountFragment2">
+    app:startDestination="@id/splashFragment">
     <fragment
-        android:id="@+id/signInAccountFragment2"
+        android:id="@+id/splashFragment"
+        android:name="com.example.tbc_collab_android.presentation.screen.splash.SplashFragment"
+        android:label="SplashFragment" >
+        <action
+            android:id="@+id/action_splashFragment_to_signInAccountFragment"
+            app:destination="@id/signInAccountFragment" />
+        <action
+            android:id="@+id/action_splashFragment_to_containerFragment"
+            app:destination="@id/containerFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/signInAccountFragment"
         android:name="com.example.tbc_collab_android.presentation.screen.sign_in.SignInAccountFragment"
-        android:label="SignInAccountFragment" />
+        android:label="SignInAccountFragment" >
+        <action
+            android:id="@+id/action_signInAccountFragment_to_createAccountFragment"
+            app:destination="@id/createAccountFragment" />
+        <action
+            android:id="@+id/action_signInAccountFragment_to_containerFragment"
+            app:destination="@id/containerFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/containerFragment"
+        android:name="com.example.tbc_collab_android.presentation.screen.bottom_nav.ContainerFragment"
+        android:label="ContainerFragment" />
+    <fragment
+        android:id="@+id/createAccountFragment"
+        android:name="com.example.tbc_collab_android.presentation.screen.create_account.CreateAccountFragment"
+        android:label="CreateAccountFragment" >
+        <action
+            android:id="@+id/action_createAccountFragment_to_signInAccountFragment"
+            app:destination="@id/signInAccountFragment" />
+    </fragment>
 </navigation>

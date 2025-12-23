@@ -25,16 +25,16 @@ class SignInAccountViewModel @Inject constructor(
             }
 
             is SignInAccountEvent.OnSignInAccountClick -> {
-                signInAccount(event.email, event.password)
+                signInAccount(event.email, event.password,event.rememberMe)
             }
 
             SignInAccountEvent.OnSignUpClick -> {
-                //...
+                emitSideEffect(SignInAccountSideEffect.NavigateToCreateAccount)
             }
         }
     }
 
-    private fun signInAccount(email: String, password: String) {
+    private fun signInAccount(email: String, password: String,rememberMe:Boolean) {
         handleResponse(
             apiCall = { signInAccountUseCase(email, password) },
 
@@ -44,11 +44,13 @@ class SignInAccountViewModel @Inject constructor(
 
             onSuccess = {result->
                 updateState { copy(isLoading = false) }
-                viewModelScope.launch {
-                    setPreferenceUseCase(
-                        stringPreferencesKey(PreferencesKeys.ACCESS_TOKEN),
-                        result.token
-                    )
+                if(rememberMe) {
+                    viewModelScope.launch {
+                        setPreferenceUseCase(
+                            stringPreferencesKey(PreferencesKeys.ACCESS_TOKEN),
+                            result.token
+                        )
+                    }
                 }
                 emitSideEffect(SignInAccountSideEffect.NavigateToHome)
             },

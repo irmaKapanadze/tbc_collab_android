@@ -2,6 +2,7 @@ package com.example.tbc_collab_android.presentation.screen.create_account
 
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.example.tbc_collab_android.databinding.FragmentCreateAccountBinding
 import com.example.tbc_collab_android.presentation.common.BaseFragment
 import com.example.tbc_collab_android.presentation.extensions.collectWithLifecycle
@@ -55,10 +56,8 @@ class CreateAccountFragment :
                     viewModel.sideEffect.collect { effect ->
                         when (effect) {
                             CreateAccountSideEffect.NavigateToSignIn -> {
-                                /*findNavController().navigate(
-                                )*/
+                                findNavController().navigate(CreateAccountFragmentDirections.actionCreateAccountFragmentToSignInAccountFragment())
                             }
-
                             is CreateAccountSideEffect.ShowError -> root.showSnackBar(
                                 effect.message.getString(
                                     requireContext()

@@ -1,4 +1,4 @@
-package com.example.tbc_collab_android.presentation.screen.bottom_nav_container
+package com.example.tbc_collab_android.presentation.screen.bottom_nav
 
 import android.os.Bundle
 import android.view.LayoutInflater

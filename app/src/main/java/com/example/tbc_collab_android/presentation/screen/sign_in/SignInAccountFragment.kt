@@ -2,6 +2,7 @@ package com.example.tbc_collab_android.presentation.screen.sign_in
 
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.example.tbc_collab_android.databinding.FragmentSignInBinding
 import com.example.tbc_collab_android.presentation.common.BaseFragment
 import com.example.tbc_collab_android.presentation.extensions.collectWithLifecycle
@@ -20,7 +21,8 @@ class SignInAccountFragment : BaseFragment<FragmentSignInBinding>(
         btnSignIn.setOnClickListener {
             val email = etEmail.text.toString()
             val password = etPassword.text.toString()
-            viewModel.onEvent(SignInAccountEvent.OnSignInAccountClick(email, password))
+            val rememberMe=checkboxRememberMe.isChecked
+            viewModel.onEvent(SignInAccountEvent.OnSignInAccountClick(email, password,rememberMe))
         }
         tvBtnSignUp.setOnClickListener {
             viewModel.onEvent(SignInAccountEvent.OnSignUpClick)
@@ -41,13 +43,8 @@ class SignInAccountFragment : BaseFragment<FragmentSignInBinding>(
                 launch {
                     viewModel.sideEffect.collect { effect ->
                         when (effect) {
-                            CreateAccountSideEffect.NavigateToSignIn -> {
-                                /*findNavController().navigate(
-                                )*/
-                            }
-
                             SignInAccountSideEffect.NavigateToCreateAccount -> {
-                                //..
+                                findNavController().navigate(SignInAccountFragmentDirections.actionSignInAccountFragmentToCreateAccountFragment())
                             }
 
                             SignInAccountSideEffect.NavigateToForgotPassword -> {
@@ -55,7 +52,7 @@ class SignInAccountFragment : BaseFragment<FragmentSignInBinding>(
                             }
 
                             SignInAccountSideEffect.NavigateToHome -> {
-                                //....
+                                findNavController().navigate(SignInAccountFragmentDirections.actionSignInAccountFragmentToContainerFragment())
                             }
 
                             is SignInAccountSideEffect.ShowError -> root.showSnackBar(
