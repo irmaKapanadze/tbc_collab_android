@@ -9,6 +9,6 @@ import retrofit2.http.POST
 
 //this is idea as well
 interface SignInAccountService {
-    @POST("login")
+    @POST("/api/Auth/login")
     suspend fun login(@Body request: SignInAccountRequestDto): Response<SignInAccountResponseDto>
 }

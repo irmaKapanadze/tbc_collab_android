@@ -1,4 +1,4 @@
-package com.example.tbc_collab_android.domain.use_case
+package com.example.tbc_collab_android.domain.use_case.login
 
 import com.example.tbc_collab_android.domain.common.Resource
 import com.example.tbc_collab_android.domain.common.ResourceError
@@ -18,7 +18,7 @@ class SignInAccountUseCase @Inject constructor(
         email: String,
         password: String,
     ): Flow<Resource<SignInAccountResponse, ResourceError>> {
-        if (email.isBlank()) {
+        /*if (email.isBlank()) {
             return flowOf(
                 Resource.Error(SignInValidationError.EMAIL_EMPTY)
             )
@@ -27,7 +27,7 @@ class SignInAccountUseCase @Inject constructor(
             return flowOf(
                 Resource.Error(SignInValidationError.PASSWORD_EMPTY)
             )
-        }
+        }*/
         if (!email.isValidEmail()) {
             return flowOf(
                 Resource.Error(SignInValidationError.EMAIL_WRONG_FORMAT)

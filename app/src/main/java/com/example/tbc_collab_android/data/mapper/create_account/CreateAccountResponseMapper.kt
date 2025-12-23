@@ -5,6 +5,12 @@ import com.example.tbc_collab_android.domain.model.create_account.CreateAccountR
 
 fun CreateAccountResponseDto.toDomain(): CreateAccountResponse {
     return CreateAccountResponse(
-        token = token
+        token = token,
+        userId=userId,
+        email=email,
+        firstName=firstName,
+        lastName=lastName,
+        role=role,
+        expiresAt=expiresAt
     )
 }

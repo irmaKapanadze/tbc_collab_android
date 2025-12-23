@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/category_layout"
+    android:layout_width="100dp"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="8dp"
+    app:contentPaddingTop="10dp"
+    app:contentPaddingBottom="10dp"
+    app:contentPaddingRight="20dp"
+    app:contentPaddingLeft="20dp"
+    app:strokeColor="@color/line_color"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/card_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/symbol"
+            android:layout_width="24dp"
+            android:layout_height="20dp"
+            android:src="@drawable/vector_12"
+            app:layout_constraintBottom_toTopOf="@id/category"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Team Building"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:fontFamily="@font/nimbus_regular"
+            android:textFontWeight="400"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="@id/symbol"
+            app:layout_constraintStart_toStartOf="@id/symbol"
+            app:layout_constraintTop_toBottomOf="@id/symbol" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/events_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/events"
+            android:textSize="12sp"
+            android:fontFamily="@font/nimbus_regular"
+            android:textFontWeight="400"
+            android:textColor="@color/grey"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/category"
+            android:gravity="center"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,6 +1,6 @@
 package com.example.tbc_collab_android.presentation.screen.create_account
 
-import com.example.tbc_collab_android.domain.use_case.CreateAccountUseCase
+import com.example.tbc_collab_android.domain.use_case.register.CreateAccountUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
 import com.example.tbc_collab_android.presentation.common.toGenericString
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -9,15 +9,16 @@ import javax.inject.Inject
 @HiltViewModel
 class CreateAccountViewModel @Inject constructor(
     private val createAccountUseCase: CreateAccountUseCase,
-) : BaseViewModel<CreateAccountState, CreateAccountSideEffect>(CreateAccountState()) {
-    fun onEvent(event: CreateAccountEvent) {
+ //   private val getDepartmentsUseCase:GetDepartmentsUseCase
+) : BaseViewModel<CreateAccountState, CreateAccountEvent,CreateAccountSideEffect>(CreateAccountState()) {
+    override fun onEvent(event: CreateAccountEvent) {
         when (event) {
             is CreateAccountEvent.OnSendOtpClick -> {
                 //...
             }
 
             is CreateAccountEvent.OnCreateAccountClick -> {
-                createAccount(event.email, event.password)
+                createAccount(event.email, event.password,event.firstName,event.lastName,event.phoneNumber,event.department,event.password2,event.agreeToTerms,event.isDepartmentSelected,event.isPhoneNumberChecked)
             }
 
             is CreateAccountEvent.OnSignInClick -> {
@@ -26,23 +27,22 @@ class CreateAccountViewModel @Inject constructor(
         }
     }
 
-    private fun createAccount(email: String, password: String) {
-        collectResource(
-            flow = createAccountUseCase(email, password),
+    private fun createAccount(email: String, password: String,firsName:String,lastName:String,phoneNumber:String,department:String,password2:String,agreeToTerms:Boolean,isDepartmentSelected:Boolean,isPhoneNumberChecked:Boolean) {
+        handleResponse(
+            apiCall = { createAccountUseCase(email, password,firsName,lastName,phoneNumber,department,password2,agreeToTerms,isDepartmentSelected,isPhoneNumberChecked) },
+
             onLoading = {
                 updateState { copy(isLoading = true) }
             },
+
             onSuccess = {
                 updateState { copy(isLoading = false) }
-                sendSideEffect(CreateAccountSideEffect.NavigateToSignIn)
+                emitSideEffect(CreateAccountSideEffect.NavigateToSignIn)
             },
+
             onError = { error ->
-                updateState {
-                    copy(
-                        isLoading = false,
-                    )
-                }
-                sendSideEffect(
+                updateState { copy(isLoading = false) }
+                emitSideEffect(
                     CreateAccountSideEffect.ShowError(
                         error.toGenericString()
                     )

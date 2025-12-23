@@ -1,8 +1,11 @@
 package com.example.tbc_collab_android.di.repository
 
 import com.example.tbc_collab_android.data.repository.CreateAccountRepositoryImpl
+import com.example.tbc_collab_android.data.repository.GetEventsRepositoryImpl
 import com.example.tbc_collab_android.data.repository.SignInAccountRepositoryImpl
 import com.example.tbc_collab_android.domain.repository.CreateAccountRepository
+import com.example.tbc_collab_android.domain.repository.GetDepartmentsRepository
+import com.example.tbc_collab_android.domain.repository.GetEventsRepository
 import com.example.tbc_collab_android.domain.repository.SignInAccountRepository
 import dagger.Binds
 import dagger.Module
@@ -23,4 +26,17 @@ abstract class RepositoryModule {
     abstract fun bindSignInAccountRepository(
         signInAccountRepositoryImpl: SignInAccountRepositoryImpl,
     ): SignInAccountRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindGetEventsRepository(
+        getEventsRepositoryImpl: GetEventsRepositoryImpl,
+    ): GetEventsRepository
+
+    /*@Binds
+    @Singleton
+    abstract fun bindGetDepartmentsRepository(
+        getDepartmentsRepositoryImpl: GetDepartmentsRepositoryImpl,
+    ): GetDepartmentsRepository*/
+
 }

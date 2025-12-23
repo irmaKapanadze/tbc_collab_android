@@ -2,6 +2,8 @@ package com.example.tbc_collab_android.di.service
 
 import com.example.tbc_collab_android.BuildConfig
 import com.example.tbc_collab_android.data.service.CreateAccountService
+import com.example.tbc_collab_android.data.service.GetDepartmentsService
+import com.example.tbc_collab_android.data.service.GetEventsService
 import com.example.tbc_collab_android.data.service.SignInAccountService
 import dagger.Module
 import dagger.Provides
@@ -55,4 +57,14 @@ object ServiceModule {
     fun provideSignInAccount(retrofit: Retrofit): SignInAccountService {
         return retrofit.create(SignInAccountService::class.java)
     }
+    @Provides
+    @Singleton
+    fun provideGetEvents(retrofit: Retrofit): GetEventsService {
+        return retrofit.create(GetEventsService::class.java)
+    }
+   /* @Provides
+    @Singleton
+    fun provideGetDepartments(retrofit: Retrofit): GetDepartmentsService {
+        return retrofit.create(GetDepartmentsService::class.java)
+    }*/
 }

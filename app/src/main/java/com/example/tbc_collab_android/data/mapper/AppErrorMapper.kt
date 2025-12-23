@@ -9,9 +9,11 @@ fun AppError.toDomainError(): DomainError {
             DomainError.Network
 
         is AppError.Api -> when (code) {
-            400 -> DomainError.Conflict
+            400 -> DomainError.Validation
             401 -> DomainError.Unauthorized
+            404 -> DomainError.NotFound
             409 -> DomainError.Conflict
+            in 500..599 -> DomainError.Server
             else -> DomainError.Unknown
         }
 

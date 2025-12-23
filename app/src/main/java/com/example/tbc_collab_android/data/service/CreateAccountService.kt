@@ -8,6 +8,6 @@ import retrofit2.http.POST
 
 //this is idea as well
 interface CreateAccountService {
-    @POST("register")
+    @POST("auth/register")
     suspend fun register(@Body request: CreateAccountRequestDto): Response<CreateAccountResponseDto>
 }
