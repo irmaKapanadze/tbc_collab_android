@@ -72,4 +72,7 @@ and activities.</string>
     <string name="validation">Validation error</string>"
     <string name="calendar">Calendar</string>
     <string name="events_that_day">Events on %1$d.</string>
+    <string name="browse_events">Browse Events</string>
+    <string name="filters">Filters</string>
+    <string name="search">Search events...</string>
 </resources>

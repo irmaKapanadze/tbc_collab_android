@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/filter_item_layout"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="32dp"
+    app:contentPaddingRight="16dp"
+    app:contentPaddingLeft="16dp"
+    app:contentPaddingTop="8dp"
+    app:contentPaddingBottom="8dp">
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/text"
+        android:layout_gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nimbus_regular"
+        android:textFontWeight="400"/>
+</com.google.android.material.card.MaterialCardView>

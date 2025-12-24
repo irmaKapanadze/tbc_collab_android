@@ -9,4 +9,5 @@
     <color name="check_box_border_color">#767676</color>
     <color name="dark_grey">#525252</color>
     <color name="line_color">#E5E5E5</color>
+    <colot name="very_light_gray">#F5F5F5</colot>
 </resources>
