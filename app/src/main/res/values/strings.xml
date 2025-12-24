@@ -40,7 +40,7 @@ uppercase, lowercase, and number.</string>
     <string name="conflict">Conflict</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>"
     <string name="event_hub">EventHub</string>
-    <string name="welcome_statement">Welcome back,%1$s</string>
+    <string name="welcome_statement">Welcome back, %1$s!</string>
     <string name="welcome_statement_below">\tStay connected with upcoming company events
 and activities.</string>
     <string name="upcoming_events">Upcoming events</string>

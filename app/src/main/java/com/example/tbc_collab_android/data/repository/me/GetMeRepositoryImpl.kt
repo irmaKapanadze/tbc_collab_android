@@ -11,8 +11,9 @@ import com.example.tbc_collab_android.domain.model.user.User
 import com.example.tbc_collab_android.domain.repository.GetMeRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
-class GetMeRepositoryImpl(
+class GetMeRepositoryImpl @Inject constructor(
     private val getMeService: GetMeService,
     private val handleResponse: HandleResponse,
 ) : GetMeRepository {

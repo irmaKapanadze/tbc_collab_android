@@ -6,6 +6,7 @@ import androidx.core.view.isVisible
 import com.example.tbc_collab_android.presentation.screen.home.adapter.UpcomingEventsAdapter
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.tbc_collab_android.R
 import com.example.tbc_collab_android.databinding.FragmentHomeBinding
 import com.example.tbc_collab_android.presentation.common.BaseFragment
 import com.example.tbc_collab_android.presentation.extensions.collectWithLifecycle
@@ -58,13 +59,10 @@ class HomeFragment :
             with(binding) {
                 launch {
                     viewModel.state.collect { state ->
-                        Log.d(
-                            "HOME_FRAG",
-                            "upcoming=${state.upcomingEvents.size}, trending=${state.trendingEvents.size}"
-                        )
                         progressBar.isVisible = (state.isUpcomingLoading||state.isTrendingLoading)
                         upcomingEventsAdapter.submitList(state.upcomingEvents)
                         trendingEventsAdapter.submitList(state.trendingEvents)
+                        welcomeStatement.text=getString(R.string.welcome_statement,state?.userName?:"welcome back")
                     }
                 }
                 launch {
