@@ -8,7 +8,9 @@ import com.example.tbc_collab_android.data.remote.service.me.GetMeService
 import com.example.tbc_collab_android.data.datastore.AuthInterceptor
 import com.example.tbc_collab_android.data.datastore.TokenProvider
 import com.example.tbc_collab_android.data.datastore.TokenProviderImpl
+import com.example.tbc_collab_android.data.remote.service.send_phone_number.SendPhoneNumberService
 import com.example.tbc_collab_android.data.remote.service.trending_event.GetTrendingEventsService
+import com.example.tbc_collab_android.data.remote.service.verify_code.VerifyCodeService
 import com.example.tbc_collab_android.domain.datastore.DataStoreManager
 import dagger.Module
 import dagger.Provides
@@ -98,4 +100,17 @@ object ServiceModule {
     fun provideGetTrendingEvents(retrofit: Retrofit): GetTrendingEventsService {
         return retrofit.create(GetTrendingEventsService ::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun provideSendPhoneNumber(retrofit: Retrofit): SendPhoneNumberService {
+        return retrofit.create(SendPhoneNumberService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideVerifyCode(retrofit: Retrofit): VerifyCodeService {
+        return retrofit.create(VerifyCodeService::class.java)
+    }
+
 }

@@ -1,7 +1,8 @@
 package com.example.tbc_collab_android.presentation.screen.create_account
 
-import com.example.tbc_collab_android.domain.use_case.datastore.SetPreferenceUseCase
 import com.example.tbc_collab_android.domain.use_case.register.CreateAccountUseCase
+import com.example.tbc_collab_android.domain.use_case.send_phone_number.SendPhoneNumberUseCase
+import com.example.tbc_collab_android.domain.use_case.verify_code.VerifyCodeUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
 import com.example.tbc_collab_android.presentation.common.toGenericString
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -10,75 +11,48 @@ import javax.inject.Inject
 @HiltViewModel
 class CreateAccountViewModel @Inject constructor(
     private val createAccountUseCase: CreateAccountUseCase,
-    //   private val getDepartmentsUseCase:GetDepartmentsUseCase
-    private val setPreferenceUseCase: SetPreferenceUseCase,
+    private val sendPhoneNumberUseCase: SendPhoneNumberUseCase,
+    private val verifyCodeUseCase: VerifyCodeUseCase,
 ) : BaseViewModel<CreateAccountState, CreateAccountEvent, CreateAccountSideEffect>(
     CreateAccountState()
 ) {
     override fun onEvent(event: CreateAccountEvent) {
         when (event) {
+
             is CreateAccountEvent.OnSendOtpClick -> {
-                //...
+                sendPhoneNumber(event.number)
+            }
+
+            is CreateAccountEvent.OnOtpChanged -> {
+                updateState { copy(otpCode = event.value) }
             }
 
             is CreateAccountEvent.OnCreateAccountClick -> {
-                createAccount(
-                    event.email,
-                    event.password,
-                    event.firstName,
-                    event.lastName,
-                    event.phoneNumber,
-                    event.department,
-                    event.password2,
-                    event.agreeToTerms,
-                    event.isDepartmentSelected,
-                    event.isPhoneNumberChecked
-                )
+                verifyAndCreateAccount(event)
             }
 
             is CreateAccountEvent.OnSignInClick -> {
-                //...
+                emitSideEffect(CreateAccountSideEffect.NavigateToSignIn)
             }
         }
     }
 
-    private fun createAccount(
-        email: String,
-        password: String,
-        firsName: String,
-        lastName: String,
-        phoneNumber: String,
-        department: String,
-        password2: String,
-        agreeToTerms: Boolean,
-        isDepartmentSelected: Boolean,
-        isPhoneNumberChecked: Boolean,
-    ) {
+    private fun sendPhoneNumber(phoneNumber: String) {
         handleResponse(
             apiCall = {
-                createAccountUseCase(
-                    email,
-                    password,
-                    firsName,
-                    lastName,
-                    phoneNumber,
-                    department,
-                    password2,
-                    agreeToTerms,
-                    isDepartmentSelected,
-                    isPhoneNumberChecked
-                )
+                sendPhoneNumberUseCase(phoneNumber)
             },
-
             onLoading = {
                 updateState { copy(isLoading = true) }
             },
-
-            onSuccess = { result ->
-                updateState { copy(isLoading = false) }
-                emitSideEffect(CreateAccountSideEffect.NavigateToSignIn)
+            onSuccess = {
+                updateState {
+                    copy(
+                        isLoading = false,
+                        isOtpSent = true
+                    )
+                }
             },
-
             onError = { error ->
                 updateState { copy(isLoading = false) }
                 emitSideEffect(
@@ -89,4 +63,69 @@ class CreateAccountViewModel @Inject constructor(
             }
         )
     }
+
+
+    private fun verifyAndCreateAccount(
+        event: CreateAccountEvent.OnCreateAccountClick
+    ) {
+        val otpCode = state.value.otpCode
+        val phoneNumber = event.phoneNumber
+
+        handleResponse(
+            apiCall = {
+                verifyCodeUseCase(phoneNumber, otpCode)
+            },
+            onLoading = {
+                updateState { copy(isLoading = true) }
+            },
+            onSuccess = {
+                createAccount(event, otpCode)
+            },
+            onError = { error ->
+                updateState { copy(isLoading = false) }
+                emitSideEffect(
+                    CreateAccountSideEffect.ShowError(
+                        error.toGenericString()
+                    )
+                )
+            }
+        )
+    }
+    private fun createAccount(
+        event: CreateAccountEvent.OnCreateAccountClick,
+        otpCode: String
+    ) {
+        handleResponse(
+            apiCall = {
+                createAccountUseCase(
+                    email = event.email,
+                    password = event.password,
+                    firstName = event.firstName,
+                    lastName = event.lastName,
+                    phoneNumber = event.phoneNumber,
+                    department = event.department,
+                    password2 = event.password2,
+                    agreeToTerms = event.agreeToTerms,
+                    otpCode = otpCode
+                )
+            },
+            onLoading = {
+                updateState { copy(isLoading = true) }
+            },
+            onSuccess = {
+                updateState { copy(isLoading = false) }
+                emitSideEffect(CreateAccountSideEffect.NavigateToSignIn)
+            },
+            onError = { error ->
+                updateState { copy(isLoading = false) }
+                emitSideEffect(
+                    CreateAccountSideEffect.ShowError(
+                        error.toGenericString()
+                    )
+                )
+            }
+        )
+    }
+
 }
+

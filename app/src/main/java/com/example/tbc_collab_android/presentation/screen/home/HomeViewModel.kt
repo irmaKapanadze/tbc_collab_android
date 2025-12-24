@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.tbc_collab_android.domain.use_case.get_events.GetEventsUseCase
 import com.example.tbc_collab_android.domain.use_case.get_events.GetTrendingEventsUseCase
 import com.example.tbc_collab_android.domain.use_case.me.GetMeUseCase
+import com.example.tbc_collab_android.domain.use_case.send_phone_number.SendPhoneNumberUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
 import com.example.tbc_collab_android.presentation.common.toGenericString
 import com.example.tbc_collab_android.presentation.screen.home.mapper.toPresentation
@@ -14,7 +15,7 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     private val getEventsUseCase: GetEventsUseCase,
     private val getTrendingEventsUseCase: GetTrendingEventsUseCase,
-    private val getMeUseCase: GetMeUseCase
+    private val getMeUseCase: GetMeUseCase,
 ) : BaseViewModel<HomeState, HomeEvent, HomeSideEffect>(
     initialState = HomeState()
 ) {

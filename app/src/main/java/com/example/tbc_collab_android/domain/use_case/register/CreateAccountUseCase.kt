@@ -23,10 +23,9 @@ class CreateAccountUseCase @Inject constructor(
         department:String,
         password2:String,
         agreeToTerms:Boolean,
-        isDepartmentSelected:Boolean,
-        isPhoneNumberChecked:Boolean
+        otpCode:String
     ): Flow<Resource<CreateAccountResponse, ResourceError>> {
-        if(firstName.isBlank()||lastName.isBlank()||email.isBlank()||password.isBlank()||phoneNumber.isBlank()||!agreeToTerms||!isDepartmentSelected||!isPhoneNumberChecked) {
+        if(firstName.isBlank()||lastName.isBlank()||email.isBlank()||password.isBlank()||phoneNumber.isBlank()||!agreeToTerms||!department.isBlank()||otpCode.isBlank()) {
             return flowOf(
                 Resource.Error(SignInValidationError.EMPTY_FIELDS)
             )
