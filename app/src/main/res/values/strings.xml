@@ -70,4 +70,6 @@ and activities.</string>
     <string name="not_found">User not found</string>
     <string name="server">Server error</string>
     <string name="validation">Validation error</string>"
+    <string name="calendar">Calendar</string>
+    <string name="events_that_day">Events on %1$d.</string>
 </resources>

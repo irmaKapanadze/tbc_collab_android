@@ -1,6 +1,7 @@
 package com.example.tbc_collab_android.presentation.screen.home
 
 import android.os.Bundle
+import android.util.Log
 import androidx.core.view.isVisible
 import com.example.tbc_collab_android.presentation.screen.home.adapter.UpcomingEventsAdapter
 import androidx.fragment.app.viewModels
@@ -11,20 +12,37 @@ import com.example.tbc_collab_android.presentation.extensions.collectWithLifecyc
 import com.example.tbc_collab_android.presentation.extensions.showSnackBar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
+import com.example.tbc_collab_android.presentation.screen.home.adapter.TrendingEventsAdapter
 
 @AndroidEntryPoint
 class HomeFragment :
     BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
-    private val viewModel: EventsViewModel by viewModels()
+    private val viewModel: HomeViewModel by viewModels()
     private val upcomingEventsAdapter by lazy {
         UpcomingEventsAdapter()
     }
 
+    private val trendingEventsAdapter by lazy {
+        TrendingEventsAdapter()
+    }
+
     private fun setupRecycler() {
-        binding.eventsCardRecycler.apply {
-            adapter = upcomingEventsAdapter
-            layoutManager = LinearLayoutManager(requireContext())
-            isNestedScrollingEnabled = false
+        with(binding) {
+            eventsCardRecycler.apply {
+                adapter = upcomingEventsAdapter
+                layoutManager = LinearLayoutManager(requireContext())
+                isNestedScrollingEnabled = false
+            }
+
+            trendingEventsRecycler.apply {
+                adapter = trendingEventsAdapter
+                layoutManager = LinearLayoutManager(
+                    requireContext(),
+                    LinearLayoutManager.HORIZONTAL,
+                    false
+                )
+                isNestedScrollingEnabled = false
+            }
         }
     }
 
@@ -35,12 +53,18 @@ class HomeFragment :
     override fun observes() {
         setupRecycler()
         viewModel.onEvent(HomeEvent.LoadHome)
+
         collectWithLifecycle {
             with(binding) {
                 launch {
                     viewModel.state.collect { state ->
-                        progressBar.isVisible = state.isLoading
+                        Log.d(
+                            "HOME_FRAG",
+                            "upcoming=${state.upcomingEvents.size}, trending=${state.trendingEvents.size}"
+                        )
+                        progressBar.isVisible = (state.isUpcomingLoading||state.isTrendingLoading)
                         upcomingEventsAdapter.submitList(state.upcomingEvents)
+                        trendingEventsAdapter.submitList(state.trendingEvents)
                     }
                 }
                 launch {

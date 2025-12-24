@@ -3,9 +3,11 @@ package com.example.tbc_collab_android.di.repository
 import com.example.tbc_collab_android.data.repository.create_account.CreateAccountRepositoryImpl
 import com.example.tbc_collab_android.data.repository.event.GetEventsRepositoryImpl
 import com.example.tbc_collab_android.data.repository.sign_in.SignInAccountRepositoryImpl
+import com.example.tbc_collab_android.data.repository.trending_event.GetTrendingEventsRepositoryImpl
 import com.example.tbc_collab_android.domain.repository.CreateAccountRepository
 import com.example.tbc_collab_android.domain.repository.GetDepartmentsRepository
 import com.example.tbc_collab_android.domain.repository.GetEventsRepository
+import com.example.tbc_collab_android.domain.repository.GetTrendingEventsRepository
 import com.example.tbc_collab_android.domain.repository.SignInAccountRepository
 import dagger.Binds
 import dagger.Module
@@ -38,5 +40,11 @@ abstract class RepositoryModule {
     abstract fun bindGetDepartmentsRepository(
         getDepartmentsRepositoryImpl: GetDepartmentsRepositoryImpl,
     ): GetDepartmentsRepository*/
+
+    @Binds
+    @Singleton
+    abstract fun bindGetTrendingEventsRepository(
+        getTrendingEventsRepositoryImpl: GetTrendingEventsRepositoryImpl,
+    ): GetTrendingEventsRepository
 
 }

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/my_events_item_card"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardCornerRadius="6dp"
+    app:contentPadding="20dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:id="@+id/my_events_item_layout">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:id="@+id/date_layout">
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/hours"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="11:00"
+                android:textColor="@color/black"
+                android:fontFamily="@font/nimbus_regular"
+                android:textFontWeight="400"
+                android:textSize="12sp"/>
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/am_or_pm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:textFontWeight="400"
+                android:fontFamily="@font/nimbus_regular"
+                android:textSize="12sp"
+                android:text="AM"
+                android:layout_marginBottom="32dp"
+                android:layout_marginTop="4dp"
+                android:layout_gravity="center" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/line"
+            android:layout_width="3dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="20dp"
+            android:background="@drawable/line"
+            android:backgroundTint="@color/black"/>
+
+            <LinearLayout
+                android:id="@+id/category_layout"
+                android:layout_marginStart="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/nimbus_regular"
+                    android:textFontWeight="400"
+                    android:textSize="18sp"
+                    android:textColor="@color/black"
+                    android:text="Tech Talk: AI in Business Operations"/>
+                <LinearLayout
+                    android:id="@+id/category"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="16dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/icon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/vector_18" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id='@+id/category_tv'
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/nimbus_regular"
+                        android:text="Dec 20, 2025, 11:00 AM - 12:30 PM"
+                        android:textColor="@color/black"
+                        android:textFontWeight="400"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/location_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="16dp">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/location_icon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/vector_11" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id='@+id/location'
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/nimbus_regular"
+                        android:text="Dec 20, 2025, 11:00 AM - 12:30 PM"
+                        android:textColor="@color/black"
+                        android:textFontWeight="400"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
