@@ -1,8 +1,7 @@
 package com.example.tbc_collab_android.presentation.screen.sign_in
 
-import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.viewModelScope
-import com.example.tbc_collab_android.domain.datastore.PreferencesKeys
+import com.example.tbc_collab_android.domain.datastore.PreferenceKeys
 import com.example.tbc_collab_android.domain.use_case.datastore.SetPreferenceUseCase
 import com.example.tbc_collab_android.domain.use_case.login.SignInAccountUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
@@ -47,7 +46,7 @@ class SignInAccountViewModel @Inject constructor(
                 if(rememberMe) {
                     viewModelScope.launch {
                         setPreferenceUseCase(
-                            stringPreferencesKey(PreferencesKeys.ACCESS_TOKEN),
+                            PreferenceKeys.ACCESS_TOKEN,
                             result.token
                         )
                     }

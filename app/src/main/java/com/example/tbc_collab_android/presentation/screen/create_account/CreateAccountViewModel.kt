@@ -1,15 +1,10 @@
 package com.example.tbc_collab_android.presentation.screen.create_account
 
-import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.lifecycle.viewModelScope
-import com.example.tbc_collab_android.domain.datastore.PreferencesKeys
-import com.example.tbc_collab_android.domain.datastore.PreferencesKeys.ACCESS_TOKEN
 import com.example.tbc_collab_android.domain.use_case.datastore.SetPreferenceUseCase
 import com.example.tbc_collab_android.domain.use_case.register.CreateAccountUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
 import com.example.tbc_collab_android.presentation.common.toGenericString
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel

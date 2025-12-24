@@ -1,10 +1,14 @@
 package com.example.tbc_collab_android.di.service
 
 import com.example.tbc_collab_android.BuildConfig
-import com.example.tbc_collab_android.data.service.sign_in.CreateAccountService
-import com.example.tbc_collab_android.data.service.event.GetEventsService
-import com.example.tbc_collab_android.data.service.log_in.SignInAccountService
-import com.example.tbc_collab_android.data.service.me.GetMeService
+import com.example.tbc_collab_android.data.remote.service.sign_in.CreateAccountService
+import com.example.tbc_collab_android.data.remote.service.event.GetEventsService
+import com.example.tbc_collab_android.data.remote.service.log_in.SignInAccountService
+import com.example.tbc_collab_android.data.remote.service.me.GetMeService
+import com.example.tbc_collab_android.data.datastore.AuthInterceptor
+import com.example.tbc_collab_android.data.datastore.TokenProvider
+import com.example.tbc_collab_android.data.datastore.TokenProviderImpl
+import com.example.tbc_collab_android.domain.datastore.DataStoreManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -28,13 +32,17 @@ object ServiceModule {
                 HttpLoggingInterceptor.Level.NONE
             }
         }
-
-    //tu sawiro gaxdeba unda davamatot timeout-ebi/headerebi zemot
     @Provides
     @Singleton
     fun provideOkHttpClient(
         loggingInterceptor: HttpLoggingInterceptor,
-    ): OkHttpClient = OkHttpClient.Builder().addInterceptor(loggingInterceptor).build()
+        authInterceptor: AuthInterceptor
+    ): OkHttpClient =
+        OkHttpClient.Builder()
+            .addInterceptor(authInterceptor)
+            .addInterceptor(loggingInterceptor)
+            .build()
+
 
     @Provides
     @Singleton
@@ -72,4 +80,15 @@ object ServiceModule {
    fun provideGetMe(retrofit: Retrofit): GetMeService {
        return retrofit.create(GetMeService ::class.java)
    }
+    @Provides
+    @Singleton
+    fun provideTokenProvider(
+        dataStoreManager: DataStoreManager
+    ): TokenProvider = TokenProviderImpl(dataStoreManager)
+
+    @Provides
+    @Singleton
+    fun provideAuthInterceptor(
+        tokenProvider: TokenProvider
+    ): AuthInterceptor = AuthInterceptor(tokenProvider)
 }

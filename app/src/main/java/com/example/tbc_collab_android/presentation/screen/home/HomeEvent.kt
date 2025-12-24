@@ -1,4 +1,6 @@
 package com.example.tbc_collab_android.presentation.screen.home
 
-class HomeEvent {
+sealed interface HomeEvent {
+    data object LoadHome : HomeEvent
+    data class EventClicked(val eventId: Int) : HomeEvent
 }

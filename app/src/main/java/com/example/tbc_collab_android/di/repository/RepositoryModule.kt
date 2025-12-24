@@ -1,8 +1,8 @@
 package com.example.tbc_collab_android.di.repository
 
-import com.example.tbc_collab_android.data.repository.CreateAccountRepositoryImpl
-import com.example.tbc_collab_android.data.repository.GetEventsRepositoryImpl
-import com.example.tbc_collab_android.data.repository.SignInAccountRepositoryImpl
+import com.example.tbc_collab_android.data.repository.create_account.CreateAccountRepositoryImpl
+import com.example.tbc_collab_android.data.repository.event.GetEventsRepositoryImpl
+import com.example.tbc_collab_android.data.repository.sign_in.SignInAccountRepositoryImpl
 import com.example.tbc_collab_android.domain.repository.CreateAccountRepository
 import com.example.tbc_collab_android.domain.repository.GetDepartmentsRepository
 import com.example.tbc_collab_android.domain.repository.GetEventsRepository

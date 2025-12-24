@@ -30,7 +30,7 @@ abstract class BaseViewModel<State, Event, SideEffect>(
         _state.update(block)
     }
 
-    protected fun ViewModel.emitSideEffect(effect: SideEffect) {
+    protected fun emitSideEffect(effect: SideEffect) {
         viewModelScope.launch(Dispatchers.Main.immediate) {
             _sideEffect.send(effect)
         }
