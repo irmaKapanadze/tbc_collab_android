@@ -66,4 +66,8 @@ class SignInAccountFragment : BaseFragment<FragmentSignInBinding>(
             }
         }
     }
+
+    override fun setup() {
+        //...
+    }
 }

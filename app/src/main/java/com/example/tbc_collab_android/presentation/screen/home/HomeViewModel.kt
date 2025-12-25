@@ -1,11 +1,9 @@
 package com.example.tbc_collab_android.presentation.screen.home
 
 import android.util.Log
-import com.example.tbc_collab_android.domain.use_case.get_events.GetEventsUseCase
 import com.example.tbc_collab_android.domain.use_case.get_events.GetTrendingEventsUseCase
-import com.example.tbc_collab_android.domain.use_case.me.GetMeUseCase
-import com.example.tbc_collab_android.domain.use_case.send_phone_number.SendPhoneNumberUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
+import com.example.tbc_collab_android.presentation.common.GenericString
 import com.example.tbc_collab_android.presentation.common.toGenericString
 import com.example.tbc_collab_android.presentation.screen.home.mapper.toPresentation
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -13,79 +11,47 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val getEventsUseCase: GetEventsUseCase,
-    private val getTrendingEventsUseCase: GetTrendingEventsUseCase,
-    private val getMeUseCase: GetMeUseCase,
+    private val getTrendingEventsUseCase: GetTrendingEventsUseCase
 ) : BaseViewModel<HomeState, HomeEvent, HomeSideEffect>(
     initialState = HomeState()
 ) {
 
     override fun onEvent(event: HomeEvent) {
         when (event) {
-            HomeEvent.LoadHome -> loadEvents()
-            is HomeEvent.EventClicked -> {
-                emitSideEffect(
-                    HomeSideEffect.NavigateToEventDetails(event.eventId)
-                )
-            }
+            HomeEvent.LoadTrendingEvents -> loadTrendingEvents()
         }
     }
 
-    private fun loadEvents() {
+    private fun loadTrendingEvents() {
         handleResponse(
-            apiCall = { getMeUseCase() },
-            onSuccess = { user ->
-                updateState {
-                    copy(userName = user.firstName)
-                }
-            },
-            onError = {
-                // ...
-            }
-        )
-        handleResponse(
-            apiCall = { getEventsUseCase() },
-            onLoading = {
-                updateState { copy(isUpcomingLoading = true) }
-            },
-            onSuccess = { events ->
-                updateState {
-                    copy(
-                        isUpcomingLoading = false,
-                        upcomingEvents = events.map { it.toPresentation() }
-                    )
-                }
-            },
-            onError = { error ->
-                updateState { copy(isUpcomingLoading = false) }
-                emitSideEffect(
-                    HomeSideEffect.ShowError(error.toGenericString())
-                )
-            }
-        )
+            apiCall = {
+                Log.d("HOME_VM", "API call started")
+                getTrendingEventsUseCase() },
 
-        handleResponse(
-            apiCall = { getTrendingEventsUseCase() },
             onLoading = {
-                updateState { copy(isTrendingLoading = true) }
+                Log.d("HOME_VM", "Loading...")
+                updateState { copy(isLoading = true) }
             },
+
             onSuccess = { events ->
-                Log.d("HOME_VM", "Trending events size = ${events.size}")
+                Log.d("HOME_VM", "Success, events size = ${events.size}")
+                Log.d("HOME_VM", "Events = $events")
                 updateState {
                     copy(
-                        isTrendingLoading = false,
+                        isLoading = false,
                         trendingEvents = events.map { it.toPresentation() }
                     )
                 }
             },
+
             onError = { error ->
-                updateState { copy(isTrendingLoading = false) }
+                Log.e("HOME_VM", "Error: $error")
+                updateState { copy(isLoading = false) }
                 emitSideEffect(
-                    HomeSideEffect.ShowError(error.toGenericString())
-                )
+                    HomeSideEffect.ShowError(
+                        error.toGenericString()
+                    ))
             }
         )
     }
-
 }
-

@@ -7,12 +7,13 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nested_scroll"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/home_fragment_layout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:paddingHorizontal="24dp"
             android:paddingTop="48dp">
 
@@ -118,13 +119,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/welcome_below_statement" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/events_card_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
-                app:layout_constraintTop_toBottomOf="@id/upcoming_events" />
-
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/browse"
                 android:layout_width="wrap_content"
@@ -136,7 +130,7 @@
                 android:textFontWeight="400"
                 android:textSize="24sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/events_card_recycler" />
+                app:layout_constraintTop_toBottomOf="@id/upcoming_events" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/view_all"
@@ -151,13 +145,6 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/upcoming_events" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/category_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
-                app:layout_constraintTop_toBottomOf="@id/browse" />
-
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/trending_events"
                 android:layout_width="match_parent"
@@ -168,7 +155,10 @@
                 android:textColor="@color/black"
                 android:textFontWeight="400"
                 android:textSize="24sp"
-                app:layout_constraintTop_toBottomOf="@id/category_recycler" />
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                app:layout_constraintTop_toBottomOf="@id/browse"
+                />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/trending_events_below_statement"
@@ -184,16 +174,19 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/trending_events_recycler"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:layout_constraintTop_toBottomOf="@id/trending_events_below_statement" />
+                android:layout_marginTop="4dp"
+                app:layout_constraintTop_toBottomOf="@id/trending_events_below_statement"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/frequently_asked_questions"/>
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/frequently_asked_questions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="32dp"
                 android:fontFamily="@font/nimbus_regular"
                 android:text="@string/frequently_asked_questions"
                 android:textColor="@color/black"
@@ -201,12 +194,6 @@
                 android:textSize="24sp"
                 app:layout_constraintTop_toBottomOf="@id/trending_events_recycler" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/frequently_asked_questions_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:layout_constraintTop_toBottomOf="@id/frequently_asked_questions" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 

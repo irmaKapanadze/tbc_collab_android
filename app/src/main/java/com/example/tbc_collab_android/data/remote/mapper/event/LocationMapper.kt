@@ -3,7 +3,7 @@ package com.example.tbc_collab_android.data.remote.mapper.event
 import com.example.tbc_collab_android.data.remote.model.event.LocationDto
 import com.example.tbc_collab_android.domain.model.event.Location
 
-fun LocationDto.toDomain(): Location{
+/*fun LocationDto.toDomain(): Location{
     return Location(
         id = id,
         type = type,
@@ -13,4 +13,4 @@ fun LocationDto.toDomain(): Location{
         room = room,
         floor = floor
     )
-}
+}*/

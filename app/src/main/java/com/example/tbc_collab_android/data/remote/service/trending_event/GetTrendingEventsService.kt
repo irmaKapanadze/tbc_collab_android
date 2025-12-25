@@ -6,5 +6,5 @@ import retrofit2.http.GET
 
 interface GetTrendingEventsService {
     @GET("events/trending")
-    suspend fun getUpComingEvents(): Response<List<TrendingEventDto>>
+    suspend fun getTrendingEvents(): Response<List<TrendingEventDto>>
 }

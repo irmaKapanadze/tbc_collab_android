@@ -36,6 +36,10 @@ class SplashFragment :
         }
     }
 
+    override fun setup() {
+        //...
+    }
+
     override fun onPause() {
         super.onPause()
         viewModel.onEvent(SplashEvent.OnStopSplash)

@@ -1,8 +1,8 @@
 package com.example.tbc_collab_android.domain.model.trending_event
 
 data class TrendingEvent(
-    val eventId:Int,
+    val id:Int,
     val title:String,
-    val startDateTime:String,
-    val imageUrl:String
+    val startDateTime:String?,
+    val imageUrl:String?
 )

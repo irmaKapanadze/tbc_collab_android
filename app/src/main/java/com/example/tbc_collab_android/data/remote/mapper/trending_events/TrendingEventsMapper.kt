@@ -5,7 +5,7 @@ import com.example.tbc_collab_android.domain.model.trending_event.TrendingEvent
 
 fun TrendingEventDto.toDomain(): TrendingEvent {
     return TrendingEvent(
-        eventId = eventId,
+        id = id,
         title = title,
         startDateTime = startDateTime,
         imageUrl = imageUrl

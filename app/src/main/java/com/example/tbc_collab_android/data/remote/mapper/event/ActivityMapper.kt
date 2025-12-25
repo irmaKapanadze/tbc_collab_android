@@ -3,7 +3,7 @@ package com.example.tbc_collab_android.data.remote.mapper.event
 import com.example.tbc_collab_android.data.remote.model.event.ActivityDto
 import com.example.tbc_collab_android.domain.model.event.Activity
 
-fun ActivityDto.toDomain(): Activity {
+/*fun ActivityDto.toDomain(): Activity {
     return Activity(
         id = id,
         eventId = eventId,
@@ -13,4 +13,4 @@ fun ActivityDto.toDomain(): Activity {
         durationMinutes = durationMinutes,
         location = location
     )
-}
+}*/

@@ -6,7 +6,7 @@ data class User(
     val firstName: String,
     val lastName: String,
     val phoneNumber: String,
-    val department: String,
+    val department: String?,
     val isPhoneVerified: Boolean,
     val role: String
 )

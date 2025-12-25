@@ -3,7 +3,7 @@ package com.example.tbc_collab_android.data.remote.mapper.event
 import com.example.tbc_collab_android.data.remote.model.event.CapacitySettingDto
 import com.example.tbc_collab_android.domain.model.event.CapacitySetting
 
-fun CapacitySettingDto.toDomain(): CapacitySetting {
+/*fun CapacitySettingDto.toDomain(): CapacitySetting {
     return CapacitySetting(
         id = id,
         eventId = eventId,
@@ -13,4 +13,4 @@ fun CapacitySettingDto.toDomain(): CapacitySetting {
         waitlistCapacity = waitlistCapacity,
         isAutoApprovedEnabled = isAutoApprovedEnabled
     )
-}
+}*/

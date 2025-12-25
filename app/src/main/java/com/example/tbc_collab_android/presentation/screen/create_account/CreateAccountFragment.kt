@@ -40,7 +40,7 @@ class CreateAccountFragment :
         setup()
     }
 
-    fun setup() = with(binding) {
+    override fun setup() = with(binding) {
         otpCells = listOf(
             cell1, cell2, cell3, cell4, cell5, cell6
         )
