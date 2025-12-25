@@ -1,10 +1,12 @@
 package com.example.tbc_collab_android.presentation.screen.create_account
 
+import com.example.tbc_collab_android.domain.use_case.get_departments.GetDepartmentsUseCase
 import com.example.tbc_collab_android.domain.use_case.register.CreateAccountUseCase
 import com.example.tbc_collab_android.domain.use_case.send_phone_number.SendPhoneNumberUseCase
 import com.example.tbc_collab_android.domain.use_case.verify_code.VerifyCodeUseCase
 import com.example.tbc_collab_android.presentation.common.BaseViewModel
 import com.example.tbc_collab_android.presentation.common.toGenericString
+import com.example.tbc_collab_android.presentation.screen.create_account.mapper.toPresentation
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -13,12 +15,21 @@ class CreateAccountViewModel @Inject constructor(
     private val createAccountUseCase: CreateAccountUseCase,
     private val sendPhoneNumberUseCase: SendPhoneNumberUseCase,
     private val verifyCodeUseCase: VerifyCodeUseCase,
+    private val getDepartmentsUseCase: GetDepartmentsUseCase
 ) : BaseViewModel<CreateAccountState, CreateAccountEvent, CreateAccountSideEffect>(
     CreateAccountState()
 ) {
     override fun onEvent(event: CreateAccountEvent) {
         when (event) {
+            CreateAccountEvent.LoadDepartments -> {
+                loadDepartments()
+            }
 
+            is CreateAccountEvent.OnDepartmentSelected -> {
+                updateState {
+                    copy(selectedDepartment = event.department)
+                }
+            }
             is CreateAccountEvent.OnSendOtpClick -> {
                 sendPhoneNumber(event.number)
             }
@@ -115,6 +126,32 @@ class CreateAccountViewModel @Inject constructor(
             onSuccess = {
                 updateState { copy(isLoading = false) }
                 emitSideEffect(CreateAccountSideEffect.NavigateToSignIn)
+            },
+            onError = { error ->
+                updateState { copy(isLoading = false) }
+                emitSideEffect(
+                    CreateAccountSideEffect.ShowError(
+                        error.toGenericString()
+                    )
+                )
+            }
+        )
+    }
+    private fun loadDepartments() {
+        handleResponse(
+            apiCall = {
+                getDepartmentsUseCase()
+            },
+            onLoading = {
+                updateState { copy(isLoading = true) }
+            },
+            onSuccess = { departments ->
+                updateState {
+                    copy(
+                        isLoading = false,
+                        departments = departments.map { it.toPresentation() }
+                    )
+                }
             },
             onError = { error ->
                 updateState { copy(isLoading = false) }

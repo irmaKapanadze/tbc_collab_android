@@ -1,5 +1,7 @@
 package com.example.tbc_collab_android.presentation.screen.create_account
 
+import com.example.tbc_collab_android.presentation.screen.create_account.model.DepartmentUi
+
 sealed interface CreateAccountEvent {
     data class OnSendOtpClick(
         val number: String
@@ -17,4 +19,9 @@ sealed interface CreateAccountEvent {
         val otpCode: String
     ) : CreateAccountEvent
     object OnSignInClick : CreateAccountEvent
+    data object LoadDepartments : CreateAccountEvent
+
+    data class OnDepartmentSelected(
+        val department: DepartmentUi
+    ) : CreateAccountEvent
 }

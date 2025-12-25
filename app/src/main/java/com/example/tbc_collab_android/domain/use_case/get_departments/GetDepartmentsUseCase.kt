@@ -7,10 +7,10 @@ import com.example.tbc_collab_android.domain.repository.GetDepartmentsRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-/*class GetDepartmentsUseCase @Inject constructor(
+class GetDepartmentsUseCase @Inject constructor(
     private val repository: GetDepartmentsRepository
 ){
     operator fun invoke(): Flow<Resource<List<Department>, DomainError>> {
         return repository.getDepartments()
     }
-}*/
+}

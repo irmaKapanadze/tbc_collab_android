@@ -1,6 +1,7 @@
 package com.example.tbc_collab_android.di.repository
 
 import com.example.tbc_collab_android.data.repository.create_account.CreateAccountRepositoryImpl
+import com.example.tbc_collab_android.data.repository.department.GetDepartmentsRepositoryImpl
 import com.example.tbc_collab_android.data.repository.event.GetEventsRepositoryImpl
 import com.example.tbc_collab_android.data.repository.me.GetMeRepositoryImpl
 import com.example.tbc_collab_android.data.repository.send_phone_number.SendPhoneNumberRepositoryImpl
@@ -41,11 +42,11 @@ abstract class RepositoryModule {
         getEventsRepositoryImpl: GetEventsRepositoryImpl,
     ): GetEventsRepository
 
-    /*@Binds
+    @Binds
     @Singleton
     abstract fun bindGetDepartmentsRepository(
         getDepartmentsRepositoryImpl: GetDepartmentsRepositoryImpl,
-    ): GetDepartmentsRepository*/
+    ): GetDepartmentsRepository
 
     @Binds
     @Singleton

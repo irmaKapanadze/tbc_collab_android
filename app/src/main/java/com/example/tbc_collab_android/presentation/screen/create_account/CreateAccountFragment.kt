@@ -15,6 +15,8 @@ import android.view.KeyEvent
 import androidx.navigation.fragment.findNavController
 import com.example.tbc_collab_android.presentation.extensions.setVisible
 import com.example.tbc_collab_android.presentation.extensions.showSnackBar
+import com.example.tbc_collab_android.presentation.screen.create_account.adapter.DepartmentAdapter
+import com.example.tbc_collab_android.presentation.screen.create_account.model.DepartmentUi
 
 @AndroidEntryPoint
 class CreateAccountFragment :
@@ -23,11 +25,21 @@ class CreateAccountFragment :
     ) {
     private val viewModel: CreateAccountViewModel by viewModels()
     private lateinit var otpCells: List<AppCompatEditText>
-
+    private val departmentAdapter by lazy(LazyThreadSafetyMode.NONE) {
+        DepartmentAdapter(
+            binding.departmentDropdown.context,
+            mutableListOf()
+        )
+    }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.departmentDropdown.setAdapter(departmentAdapter)
+        viewModel.onEvent(CreateAccountEvent.LoadDepartments)
+        viewModel.onEvent(CreateAccountEvent.LoadDepartments)
+        setupListeners()
         setup()
     }
+
     fun setup() = with(binding) {
         otpCells = listOf(
             cell1, cell2, cell3, cell4, cell5, cell6
@@ -55,7 +67,7 @@ class CreateAccountFragment :
         val name = firstNameEt.text.toString()
         val lastName = lastNameEt.text.toString()
         val phoneNumber = phoneNumberEt.text.toString()
-        val department = "kakuna"
+        val department = departmentDropdown.text.toString()
         val password2 = confirmPasswordEt.text.toString()
         val agreeToTerms = agreeToTerms.isChecked
         val otpCode = getOtpCode()
@@ -84,6 +96,7 @@ class CreateAccountFragment :
             launch {
                 viewModel.state.collect { state ->
                     progressBar.setVisible(state.isLoading)
+                    departmentAdapter.submitList(state.departments)
                 }
             }
 
@@ -146,6 +159,16 @@ class CreateAccountFragment :
                     false
                 }
             }
+        }
+    }
+    private fun setupListeners() {
+        binding.departmentDropdown.setOnItemClickListener { parent, _, position, _ ->
+            val selected =
+                parent.getItemAtPosition(position) as DepartmentUi
+
+            viewModel.onEvent(
+                CreateAccountEvent.OnDepartmentSelected(selected)
+            )
         }
     }
 
